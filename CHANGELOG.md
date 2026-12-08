@@ -13,5 +13,19 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the BFT U-Link integration, created from the Gladys JavaScript template.
+- BFT account connection through the U-Link / U-Control cloud (email and password), with a "Test the connection" button and the connection status shown in the Configuration screen.
+- Every gate of the account discovered as a shutter device: open, close and stop, known state and opening percentage, read every 10 seconds while moving or after a command and at a configurable interval at rest.
+- Cloud badge per gate, turning "unreachable" when the gate loses its BFT cloud connection.
+- Scene triggers "Gate state changed" and "Gate connection changed", scene actions "Control a BFT gate" and "Read a BFT gate".
+- "BFT gate" dashboard widget: live opening, state, connection, and open (with confirmation), close and stop buttons.
+- English, French, German and Spanish texts and documentation, and a cover image drawn for the integration.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked at its latest version (0.16.1).
+
+### Removed
+
+- The demonstration devices, the Open-Meteo example and the example scene entries and widget of the template.
 
 [Unreleased]: https://github.com/prohand/gladys-bft-u-link/commits/main

@@ -22,6 +22,15 @@ Include, when you can:
 The fix ships as a new version of the integration, and the advisory is published
 once users can update.
 
+## What the integration handles
+
+The integration stores the email and the password of your BFT account in the
+Gladys configuration (the password as a `secret` field, never sent back to the
+browser). It only sends them to the BFT cloud (`ucontrol-api.bft-automation.com`),
+over HTTPS, and never writes them, nor the session token, in the logs. Anyone
+who can use a gate in Gladys can open it: restrict the dashboards and scenes
+accordingly.
+
 ## Scope
 
 In scope: the code of this repository and the Docker image it publishes.

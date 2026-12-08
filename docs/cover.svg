@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <!-- Cover of the BFT U-Link integration for Gladys: a motorized swing gate
+       driven from the cloud. Everything is drawn here, no logo copied. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2545"/>
+      <stop offset="1" stop-color="#13315c"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3d6b"/>
+      <stop offset="1" stop-color="#0b2545"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+
+  <!-- Driveway -->
+  <path d="M0 410 L800 410 L800 534 L0 534 Z" fill="url(#ground)"/>
+  <path d="M330 410 L470 410 L560 534 L240 534 Z" fill="#24497d" opacity="0.6"/>
+
+  <!-- Cloud with signal waves -->
+  <g transform="translate(400 70)">
+    <path d="M-62 40 a28 28 0 0 1 6 -55 a40 40 0 0 1 76 -8 a30 30 0 0 1 42 63 Z"
+          fill="#e8eef7"/>
+    <line x1="0" y1="56" x2="0" y2="196" stroke="#f5a623" stroke-width="6"
+          stroke-linecap="round" stroke-dasharray="2 16"/>
+    <path d="M-14 200 L0 218 L14 200" fill="none" stroke="#f5a623" stroke-width="6"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Gate: two posts and two half-open swing leaves -->
+  <g>
+    <rect x="200" y="230" width="34" height="182" rx="4" fill="#c9d3e3"/>
+    <rect x="566" y="230" width="34" height="182" rx="4" fill="#c9d3e3"/>
+    <rect x="196" y="222" width="42" height="14" rx="3" fill="#e8eef7"/>
+    <rect x="562" y="222" width="42" height="14" rx="3" fill="#e8eef7"/>
+
+    <!-- Flashing lamp on the right post -->
+    <rect x="571" y="196" width="24" height="26" rx="8" fill="#f5a623"/>
+    <g stroke="#f5a623" stroke-width="5" stroke-linecap="round">
+      <line x1="610" y1="196" x2="626" y2="186"/>
+      <line x1="614" y1="210" x2="632" y2="210"/>
+      <line x1="556" y1="196" x2="540" y2="186"/>
+    </g>
+
+    <!-- Left leaf (in perspective, opening inwards) -->
+    <g fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round">
+      <path d="M234 262 L360 288 L360 404 L234 404 Z"/>
+      <line x1="266" y1="268" x2="266" y2="404"/>
+      <line x1="298" y1="275" x2="298" y2="404"/>
+      <line x1="330" y1="282" x2="330" y2="404"/>
+    </g>
+    <!-- Right leaf -->
+    <g fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round">
+      <path d="M566 262 L440 288 L440 404 L566 404 Z"/>
+      <line x1="534" y1="268" x2="534" y2="404"/>
+      <line x1="502" y1="275" x2="502" y2="404"/>
+      <line x1="470" y1="282" x2="470" y2="404"/>
+    </g>
+    <!-- Motor arms -->
+    <g stroke="#f5a623" stroke-width="7" stroke-linecap="round">
+      <line x1="234" y1="330" x2="300" y2="350"/>
+      <line x1="566" y1="330" x2="500" y2="350"/>
+    </g>
+  </g>
+
+  <!-- Name -->
+  <text x="400" y="478" text-anchor="middle"
+        font-family="Lato, 'DejaVu Sans', sans-serif" font-weight="bold" font-size="64"
+        fill="#ffffff">BFT U-Link</text>
+  <text x="400" y="514" text-anchor="middle"
+        font-family="Lato, 'DejaVu Sans', sans-serif" font-size="22" letter-spacing="3"
+        fill="#f5a623">GLADYS ASSISTANT</text>
+</svg>
