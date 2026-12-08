@@ -1,6 +1,6 @@
 {
   "name": "gladys-bft-u-link",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "BFT U-Link gates (open, close, stop, state) for Gladys Assistant, through the BFT cloud.",
   "type": "module",
