@@ -3,177 +3,448 @@
   "type": "device",
   "name": "BFT U-Link",
   "description": {
-    "en": "Portails BFT",
-    "fr": "Intégration BFT U-Link pour Gladys Assistant.",
-    "de": "BFT U-Link-Integration für Gladys Assistant.",
-    "es": "Integración de BFT U-Link para Gladys Assistant."
+    "en": "Open, close and follow your BFT gates through the U-Link cloud.",
+    "fr": "Ouvrez, fermez et surveillez vos portails BFT via le cloud U-Link.",
+    "de": "Öffnen, schließen und überwachen Sie Ihre BFT-Tore über die U-Link-Cloud.",
+    "es": "Abra, cierre y supervise sus cancelas BFT a través de la nube U-Link."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-bft-u-link:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-bft-u-link/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Your BFT account",
+        "fr": "Votre compte BFT",
+        "de": "Ihr BFT-Konto",
+        "es": "Su cuenta BFT"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Use the email and the password of the BFT app (U-Control / U-Link) in which your gates are installed. The gates of the account are found automatically.",
+        "fr": "Utilisez l'e-mail et le mot de passe de l'application BFT (U-Control / U-Link) dans laquelle vos portails sont installés. Les portails du compte sont trouvés automatiquement.",
+        "de": "Verwenden Sie die E-Mail-Adresse und das Passwort der BFT-App (U-Control / U-Link), in der Ihre Tore eingerichtet sind. Die Tore des Kontos werden automatisch gefunden.",
+        "es": "Utilice el correo electrónico y la contraseña de la aplicación BFT (U-Control / U-Link) en la que están instaladas sus cancelas. Las cancelas de la cuenta se encuentran automáticamente."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/prohand/gladys-bft-u-link/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l'intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. me@example.com",
+        "fr": "ex. moi@exemple.fr",
+        "de": "z. B. ich@beispiel.de",
+        "es": "p. ej. yo@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often a gate at rest is read, in seconds. A moving gate is read every 10 seconds.",
+        "fr": "Fréquence de lecture d'un portail au repos, en secondes. Un portail en mouvement est lu toutes les 10 secondes.",
+        "de": "Wie oft ein ruhendes Tor gelesen wird, in Sekunden. Ein Tor in Bewegung wird alle 10 Sekunden gelesen.",
+        "es": "Frecuencia de lectura de una cancela en reposo, en segundos. Una cancela en movimiento se lee cada 10 segundos."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 30,
+      "min": 10,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "gate_state_changed",
+      "label": {
+        "en": "Gate state changed",
+        "fr": "État du portail changé",
+        "de": "Torzustand geändert",
+        "es": "Estado de la cancela cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A BFT gate opened, closed, started moving or stopped half-way.",
+        "fr": "Un portail BFT s'est ouvert, fermé, mis en mouvement ou arrêté à mi-course.",
+        "de": "Ein BFT-Tor wurde geöffnet, geschlossen, hat sich in Bewegung gesetzt oder halb geöffnet angehalten.",
+        "es": "Una cancela BFT se abrió, se cerró, empezó a moverse o se detuvo a medio camino."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Gate",
+            "fr": "Portail",
+            "de": "Tor",
+            "es": "Cancela"
+          }
         },
         {
-          "key": "target",
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "open",
+              "label": { "en": "Open", "fr": "Ouvert", "de": "Offen", "es": "Abierta" }
+            },
+            {
+              "value": "closed",
+              "label": { "en": "Closed", "fr": "Fermé", "de": "Geschlossen", "es": "Cerrada" }
+            },
+            {
+              "value": "moving",
+              "label": {
+                "en": "Moving",
+                "fr": "En mouvement",
+                "de": "In Bewegung",
+                "es": "En movimiento"
+              }
+            },
+            {
+              "value": "stopped",
+              "label": {
+                "en": "Stopped half-way",
+                "fr": "Arrêté à mi-course",
+                "de": "Halb geöffnet gestoppt",
+                "es": "Detenida a medio camino"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous_state",
+          "type": "string",
+          "label": {
+            "en": "Previous state",
+            "fr": "État précédent",
+            "de": "Vorheriger Zustand",
+            "es": "Estado anterior"
+          }
+        },
+        {
+          "key": "position",
+          "type": "number",
+          "label": {
+            "en": "Opening (%)",
+            "fr": "Ouverture (%)",
+            "de": "Öffnung (%)",
+            "es": "Apertura (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "gate_connection_changed",
+      "label": {
+        "en": "Gate connection changed",
+        "fr": "Connexion du portail changée",
+        "de": "Torverbindung geändert",
+        "es": "Conexión de la cancela cambiada"
+      },
+      "description": {
+        "en": "A BFT gate lost its connection to the BFT cloud, or got it back.",
+        "fr": "Un portail BFT a perdu sa connexion au cloud BFT, ou l'a retrouvée.",
+        "de": "Ein BFT-Tor hat die Verbindung zur BFT-Cloud verloren oder wiederhergestellt.",
+        "es": "Una cancela BFT perdió su conexión con la nube de BFT o la recuperó."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Gate",
+            "fr": "Portail",
+            "de": "Tor",
+            "es": "Cancela"
+          }
+        },
+        {
+          "key": "connection",
+          "type": "select",
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          },
+          "options": [
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Sin conexión"
+              }
+            },
+            {
+              "value": "online",
+              "label": {
+                "en": "Back online",
+                "fr": "De nouveau en ligne",
+                "de": "Wieder online",
+                "es": "De nuevo en línea"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "connection",
+          "type": "string",
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "gate_command",
+      "label": {
+        "en": "Control a BFT gate",
+        "fr": "Commander un portail BFT",
+        "de": "BFT-Tor steuern",
+        "es": "Controlar una cancela BFT"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Send open, close or stop to a BFT gate.",
+        "fr": "Envoie l'ouverture, la fermeture ou l'arrêt à un portail BFT.",
+        "de": "Sendet Öffnen, Schließen oder Stopp an ein BFT-Tor.",
+        "es": "Envía abrir, cerrar o parar a una cancela BFT."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Gate",
+            "fr": "Portail",
+            "de": "Tor",
+            "es": "Cancela"
+          },
+          "required": true
+        },
+        {
+          "key": "command",
+          "type": "select",
+          "label": {
+            "en": "Command",
+            "fr": "Commande",
+            "de": "Befehl",
+            "es": "Orden"
+          },
+          "required": true,
+          "default": "open",
+          "options": [
+            {
+              "value": "open",
+              "label": { "en": "Open", "fr": "Ouvrir", "de": "Öffnen", "es": "Abrir" }
+            },
+            {
+              "value": "close",
+              "label": { "en": "Close", "fr": "Fermer", "de": "Schließen", "es": "Cerrar" }
+            },
+            {
+              "value": "stop",
+              "label": { "en": "Stop", "fr": "Arrêter", "de": "Stoppen", "es": "Parar" }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "command",
+          "type": "string",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Gesendeter Befehl",
+            "es": "Orden enviada"
+          }
+        },
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Accepted by the cloud",
+            "fr": "Acceptée par le cloud",
+            "de": "Von der Cloud angenommen",
+            "es": "Aceptada por la nube"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_gate",
+      "label": {
+        "en": "Read a BFT gate",
+        "fr": "Lire un portail BFT",
+        "de": "BFT-Tor auslesen",
+        "es": "Leer una cancela BFT"
+      },
+      "description": {
+        "en": "Read the state and the opening of a BFT gate now.",
+        "fr": "Lit tout de suite l'état et l'ouverture d'un portail BFT.",
+        "de": "Liest sofort den Zustand und die Öffnung eines BFT-Tors.",
+        "es": "Lee ahora el estado y la apertura de una cancela BFT."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Gate",
+            "fr": "Portail",
+            "de": "Tor",
+            "es": "Cancela"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          }
+        },
+        {
+          "key": "position",
+          "type": "number",
+          "label": {
+            "en": "Opening (%)",
+            "fr": "Ouverture (%)",
+            "de": "Öffnung (%)",
+            "es": "Apertura (%)"
+          }
+        },
+        {
+          "key": "online",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Connected to the cloud",
+            "fr": "Connecté au cloud",
+            "de": "Mit der Cloud verbunden",
+            "es": "Conectada a la nube"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "gate_status",
+      "label": {
+        "en": "BFT gate",
+        "fr": "Portail BFT",
+        "de": "BFT-Tor",
+        "es": "Cancela BFT"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "State, opening and connection of your BFT gates, with open, close and stop buttons.",
+        "fr": "État, ouverture et connexion de vos portails BFT, avec les boutons ouvrir, fermer, stop.",
+        "de": "Zustand, Öffnung und Verbindung Ihrer BFT-Tore, mit Öffnen-, Schließen- und Stopp-Tasten.",
+        "es": "Estado, apertura y conexión de sus cancelas BFT, con botones abrir, cerrar y parar."
+      },
+      "icon": "log-in",
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Gate (all when empty)",
+            "fr": "Portail (tous si vide)",
+            "de": "Tor (alle, wenn leer)",
+            "es": "Cancela (todas si vacío)"
+          }
+        }
+      ],
+      "action_timeout_seconds": 30
     }
   ]
 }
