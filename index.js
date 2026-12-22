@@ -104,12 +104,18 @@ export function registerHandlers(gladys, options = {}) {
   });
 
   // --- (Re)connection to Gladys ----------------------------------------------
-  gladys.on('connected', async () => {
-    service.configure(normalizeConfig(await gladys.getConfig()));
+  // Nobody awaits this listener: an error escaping it would stop the container.
+  // When Gladys refuses the read, the SDK still holds the configuration it read
+  // just before emitting 'connected'.
+  const onConnected = async () => {
+    service.configure(normalizeConfig(await gladys.getConfig().catch(() => gladys.config)));
     // Lists and publishes the gates, reports the account status; never throws.
     await service.start();
     refreshWidgets(gladys);
-  });
+  };
+  gladys.on('connected', () =>
+    onConnected().catch((err) => logger.error(`Start failed: ${err.message}`)),
+  );
 
   return service;
 }
